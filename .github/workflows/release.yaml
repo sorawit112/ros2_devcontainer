@@ -1,5 +1,5 @@
 name: CD
-run-name: CD that deploys the Docker images to ghcr.io
+run-name: CD that deploys the Docker images to dockerhub
 on:
   workflow_run:
     workflows: ["CI Workflow that runs hadolint and shellcheck"]
@@ -31,7 +31,7 @@ jobs:
       attestations: write
       id-token: write
     env:
-      ROS_DISTROS: "rolling jazzy iron"
+      ROS_DISTRO: "jazzy"
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
@@ -42,12 +42,12 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
         
-      - name: Login to ghcr.io
+      - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GHCR }}
+          # Docker Hub is the default, so the 'registry' input is not needed.
+          username: ${{ secrets.DOCKERHUB_USERNAME }} # Use your Docker Hub username
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}   # Use your Docker Hub Personal Access Token (PAT)
 
       - name: Build and push
         run: |

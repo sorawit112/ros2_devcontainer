@@ -3,7 +3,7 @@
 set -eou pipefail
 
 # take ROS_DISTROS from the environment variable or default to "rolling"
-ROS_DISTROS=${ROS_DISTROS:-"rolling"}
+ROS_DISTROS=${ROS_DISTROS:-"jazzy"}
 # if ROS_DISTROS contains a " " (space), split it into an array
 IFS=' ' read -r -a ROS_DISTROS <<< "$ROS_DISTROS"
 
@@ -17,8 +17,8 @@ cd $BASE_DIR/.devcontainer || exit
 
 for ROS_DISTRO in "${ROS_DISTROS[@]}"; do
     echo "Building and pushing ${ROS_DISTRO}..."
-    docker build --build-arg=ROS_DISTRO=${ROS_DISTRO} --tag ghcr.io/robotics-content-lab/${ROS_DISTRO}:base -f Dockerfile.base .
-    docker push ghcr.io/robotics-content-lab/${ROS_DISTRO}:base
-    docker build --build-arg=ROS_DISTRO=${ROS_DISTRO} --tag ghcr.io/robotics-content-lab/${ROS_DISTRO}:full -f Dockerfile.full .
-    docker push ghcr.io/robotics-content-lab/${ROS_DISTRO}:full
+    docker build --build-arg=ROS_DISTRO=${ROS_DISTRO} --tag chinouplus/ros2-${ROS_DISTRO}:base -f Dockerfile.base .
+    docker push chinouplus/ros2-${ROS_DISTRO}:base
+    docker build --build-arg=ROS_DISTRO=${ROS_DISTRO} --tag chinouplus/ros2-${ROS_DISTRO}:full -f Dockerfile.full .
+    docker push chinouplus/ros2-${ROS_DISTRO}:full
 done
