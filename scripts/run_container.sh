@@ -1,7 +1,7 @@
 #!/bin/bash
 # shellcheck disable=SC2086,SC2181
 usage() {
-    echo "Usage: $0 [-d <rolling, jazzy, iron>] [-p <base, full>] [-h]"
+    echo "Usage: $0 [-d <jazzy>] [-p <base, full>] [-h]"
     echo "  -d: ROS distro (default: jazzy)"
     echo "  -p: Base image (default: full)"
     echo "  -h: Help"
@@ -49,8 +49,8 @@ set -- "${POSITIONAL_ARGS[@]}"
 while getopts d:p:t:g:r:h flag
 do
     case "${flag}" in
-        d) # CHECK IF ROS_DISTRO IS VALID [iron, humble]
-            if [ ${OPTARG} == "rolling" ] || [ ${OPTARG} == "jazzy" ] || [ ${OPTARG} == "iron" ]; then
+        d) # CHECK IF ROS_DISTRO IS VALID [jazzy]
+            if [ ${OPTARG} == "jazzy" ] then
                 ROS_DISTRO=${OPTARG}
             else
                 echo "Invalid ROS_DISTRO: ${OPTARG}"
@@ -71,7 +71,7 @@ do
             exit 0
             ;;
         *) # DEFAULT
-            echo "Usage: ./run_docker.sh -d [iron, humble] -p [desktop, base] -t [terminal, vnc]"
+            echo "Usage: ./run_docker.sh -d [jazzy] -p [desktop, base] -t [terminal, vnc]"
             exit 1
             ;;
     esac
@@ -82,14 +82,14 @@ echo -e "\e[32mMounting fodler:
     $SHARED_DIR\e[0m"
 
 
-IMAGE="ghcr.io/robotics-content-lab/${ROS_DISTRO}:${BASE}"
+IMAGE="chinouplus/ros2-${RosDistro}:${Base}"
 
 RUN_ARGS=(--rm \
     --volume="$HOST_DIR:$SHARED_DIR:rw" \
     --volume=/tmp/.X11-unix:/tmp/.X11-unix \
     --env="QT_X11_NO_MITSHM=1" \
     --env="DISPLAY=$DISPLAY"  \
-    --name=robotics-content-lab \
+    --name=ros2_devcontainer \
     --network=host \
     --cap-add=SYS_PTRACE \
     --security-opt=seccomp:unconfined \
@@ -102,6 +102,6 @@ RUN_ARGS=(--rm \
 docker run -it \
     "${RUN_ARGS[@]}" \
     ${DOCKER_RUN_ARGS} \
-    --name "robotics-content-lab" \
+    --name "ros2_devcontainer" \
     $IMAGE
 popd || exit 1

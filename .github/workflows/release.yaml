@@ -46,8 +46,8 @@ jobs:
         uses: docker/login-action@v3
         with:
           # Docker Hub is the default, so the 'registry' input is not needed.
-          username: ${{ secrets.DOCKERHUB_USERNAME }} # Use your Docker Hub username
-          password: ${{ secrets.DOCKERHUB_PASSWORD }}   # Use your Docker Hub Personal Access Token (PAT)
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
       - name: Build and push
         run: |
@@ -56,5 +56,5 @@ jobs:
           ROS_DISTROS: ${{ env.ROS_DISTROS }}
         # Cache the osrf/${ROS_DISTRO}-desktop-full images
         # to speed up the build process
-        cache:
-          key: ${{ runner.os }}-ros-${{ env.ROS_DISTROS }}-desktop-full
+        # cache:
+        #   key: ${{ runner.os }}-ros-${{ env.ROS_DISTROS }}-desktop-full

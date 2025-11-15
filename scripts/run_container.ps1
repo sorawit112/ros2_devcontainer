@@ -36,7 +36,7 @@ if (-not (Test-Path $HostDir)) {
 $RosDistro = $d
 $Base = $p
 
-if ($RosDistro -notin @("rolling", "jazzy", "iron")) {
+if ($RosDistro -notin @("jazzy")) {
     Write-Host "Invalid ROS_DISTRO: $RosDistro"
     exit 1
 }
@@ -48,12 +48,12 @@ if ($Base -notin @("base", "full")) {
 
 Write-Host "Mounting folder:`n    $HostDir    to`n    $SharedDir" -ForegroundColor Green
 
-$Image = "ghcr.io/robotics-content-lab/${RosDistro}:${Base}"
+$Image = "chinouplus/ros2-${RosDistro}:${Base}"
 
 $RunArgs = @(
     "--rm",
     "--volume=${HostDir}:${SharedDir}:rw",
-    "--name=robotics-content-lab",
+    "--name=ros2_devcontainer",
     "--network=host",
     "--cap-add=SYS_PTRACE",
     "--security-opt=seccomp:unconfined",
@@ -80,7 +80,7 @@ if ($IsWindows) {
 
 docker run -it `
     $RunArgs `
-    --name "robotics-content-lab" `
+    --name "ros2_devcontainer" `
     $Image
 
 if ($IsLinux -or $IsMacOS) {

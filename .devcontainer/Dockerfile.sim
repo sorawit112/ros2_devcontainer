@@ -1,5 +1,5 @@
 ARG ROS_DISTRO=jazzy
-FROM ghcr.io/roboticscontentlab/ros2:${ROS_DISTRO}-base
+FROM chinouplus/ros2-${ROS_DISTRO}-base
 
 ARG USERNAME=ros_user
 ARG USER_UID=1000
@@ -21,7 +21,7 @@ RUN apt-get update && apt-get upgrade -yq && \
 #hadolint ignore=DL3008,SC2086
 RUN curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg && \
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null && \
-    apt-get update && declare -A version=(["rolling"]="ionic" ["jazzy"]="harmonic" ["iron"]="fortress") && \
+    apt-get update && declare -A version=(["jazzy"]="harmonic") && \
     apt-get install -y gz-${version[$ROS_DISTRO]} --no-install-recommends && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
